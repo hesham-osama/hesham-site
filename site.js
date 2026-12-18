@@ -7,6 +7,13 @@
     return Array.prototype.slice.call(document.querySelectorAll(sel));
   }
 
+  function setHtml(key, value) {
+    if (!value) return;
+    all('[data-cms="' + key + '"]').forEach(function (el) {
+      el.innerHTML = value;
+    });
+  }
+
   function setText(key, value) {
     if (value === undefined || value === null || value === "") return;
     all('[data-cms="' + key + '"]').forEach(function (el) {
@@ -100,7 +107,7 @@
     setText("contact_text", data.contact_text);
     setText("wa_display", data.whatsapp_display);
     setText("email", data.email);
-    setText("footer", data.footer);
+    setHtml("footer", data.footer);
     renderFacts(data.facts);
     renderServices(data.services);
     renderSamples(data.samples);

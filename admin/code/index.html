@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>كود الصفحة | لوحة التحكم</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+<style>
+  :root { --ink:#12211d; --teal:#0f5c4e; --line:#d9e2df; --warn:#8a4b00; --warnbg:#fff4e0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; color:var(--ink); background:#f6f8f7; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; }
+  header a { color:var(--teal); text-decoration:none; font-size:14px; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button { font-family:inherit; font-size:14px; padding:9px 16px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--teal); border-color:var(--teal); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .warn { margin:14px 20px 0; padding:12px 16px; border-radius:10px; background:var(--warnbg); color:var(--warn); border:1px solid #f0d3a6; font-size:14px; line-height:1.7; }
+  .wrap { padding:14px 20px 28px; }
+  #status { font-size:13px; color:#4b5b57; min-height:20px; }
+  #editor { width:100%; min-height:65vh; direction:ltr; text-align:left; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:13px; line-height:1.55; padding:12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .CodeMirror { height:65vh; border:1px solid var(--line); border-radius:10px; direction:ltr; text-align:left; font-size:13px; }
+  #login { display:none; margin:40px 20px; padding:24px; background:#fff; border:1px solid var(--line); border-radius:12px; max-width:520px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>كود الصفحة الرئيسية — index.html</h1>
+  <div class="bar">
+    <a href="/admin/">← رجوع للمحتوى</a>
+    <a href="/" target="_blank">الموقع</a>
+  </div>
+</header>
+
+<div class="warn">
+  <strong>خد بالك:</strong> التعديل هنا على الكود الخام. أي تاج ناقص أو مفتوح غلط بيكسر شكل الصفحة كلها.
+  لو بتغيّر كلام أو سعر أو صورة، استخدم تاب «المحتوى» — أأمن وأسرع.
+  <br />ولو النص اللي بتعدله موجود كخانة في تاب «المحتوى»، الخانة دي هي اللي بتظهر على الصفحة في الآخر.
+</div>
+
+<div id="login">
+  <p>محتاج تسجّل دخول الأول عشان تقدر تقرا وتحفظ الكود.</p>
+  <button class="primary" id="loginBtn">تسجيل الدخول</button>
+</div>
+
+<div class="wrap">
+  <div class="bar" style="margin-bottom:10px">
+    <button id="reloadBtn">تحديث من جيت هب</button>
+    <button class="primary" id="saveBtn">حفظ ونشر</button>
+    <span id="status">…</span>
+  </div>
+  <textarea id="editor" spellcheck="false"></textarea>
+</div>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var OWNER = "hesham-osama";
+  var REPO = "hesham-site";
+  var BRANCH = "main";
+  var PATH = "index.html";
+  var BASES = ["/.netlify/git/github", "/.netlify/git"];
+  var base = BASES[0];
+  var sha = null;
+  var cm = null;
+
+  var ta = document.getElementById("editor");
+  var statusEl = document.getElementById("status");
+  var saveBtn = document.getElementById("saveBtn");
+  var reloadBtn = document.getElementById("reloadBtn");
+  var loginBox = document.getElementById("login");
+
+  function say(msg) { statusEl.textContent = msg; }
+
+  function editorValue() { return cm ? cm.getValue() : ta.value; }
+  function setEditorValue(text) {
+    if (cm) { cm.setValue(text); } else { ta.value = text; }
+  }
+
+  function b64encode(text) {
+    var bytes = new TextEncoder().encode(text);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64decode(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function user() {
+    return window.netlifyIdentity && window.netlifyIdentity.currentUser
+      ? window.netlifyIdentity.currentUser()
+      : null;
+  }
+  function token() {
+    var u = user();
+    if (!u || !u.token) return null;
+    return u.token.access_token || null;
+  }
+
+  function api(method, opts) {
+    opts = opts || {};
+    var url = base + "/repos/" + OWNER + "/" + REPO + "/contents/" + PATH + (opts.query || "");
+    return fetch(url, {
+      method: method,
+      headers: {
+        "Authorization": "Bearer " + token(),
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      if (res.status === 404 && base !== BASES[1] && !opts.noFallback) {
+        base = BASES[1];
+        return api(method, Object.assign({}, opts, { noFallback: true }));
+      }
+      return res;
+    });
+  }
+
+  function load() {
+    if (!token()) {
+      loginBox.style.display = "block";
+      say("محتاج تسجيل دخول.");
+      return;
+    }
+    loginBox.style.display = "none";
+    say("بيحمّل الملف…");
+    saveBtn.disabled = true;
+    api("GET", { query: "?ref=" + BRANCH }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      sha = data.sha;
+      setEditorValue(b64decode(data.content));
+      say("جاهز. آخر تعديل على الملف محفوظ في جيت هب.");
+      saveBtn.disabled = false;
+    }).catch(function (err) {
+      say("مش قادر أقرا الملف: " + err.message);
+    });
+  }
+
+  function save() {
+    if (!token()) { loginBox.style.display = "block"; return; }
+    if (!sha) { say("الملف لسه ما اتحملش، اضغط تحديث الأول."); return; }
+    say("بيحفظ…");
+    saveBtn.disabled = true;
+    api("PUT", {
+      body: {
+        message: "تعديل يدوي من لوحة التحكم",
+        content: b64encode(editorValue()),
+        sha: sha,
+        branch: BRANCH
+      }
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      sha = data.content && data.content.sha ? data.content.sha : sha;
+      say("اتحفظ. الموقع بيتبني دلوقتي، هيبقى لايف في أقل من دقيقة.");
+      saveBtn.disabled = false;
+    }).catch(function (err) {
+      say("الحفظ فشل: " + err.message);
+      saveBtn.disabled = false;
+    });
+  }
+
+  if (window.CodeMirror) {
+    cm = window.CodeMirror.fromTextArea(ta, {
+      mode: "htmlmixed",
+      lineNumbers: true,
+      lineWrapping: true,
+      tabSize: 2
+    });
+  }
+
+  saveBtn.addEventListener("click", save);
+  reloadBtn.addEventListener("click", load);
+  document.getElementById("loginBtn").addEventListener("click", function () {
+    if (window.netlifyIdentity) window.netlifyIdentity.open("login");
+  });
+
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", load);
+    window.netlifyIdentity.on("login", function () {
+      if (window.netlifyIdentity.close) window.netlifyIdentity.close();
+      setTimeout(load, 300);
+    });
+    window.netlifyIdentity.on("logout", function () { loginBox.style.display = "block"; });
+  } else {
+    load();
+  }
+})();
+</script>
+</body>
+</html>
