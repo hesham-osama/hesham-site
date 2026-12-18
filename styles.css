@@ -1,0 +1,316 @@
+/* ============================================================
+   ستايل موقع هشام أسامة
+   لو عايز تغيّر لون، غيّره هنا في :root وخلاص.
+   ============================================================ */
+
+:root {
+  --paper: #f7f4ec;   /* لون الخلفية (كريمي) */
+  --card: #ffffff;    /* لون الكروت */
+  --ink: #16211f;     /* لون النص الأساسي */
+  --muted: #5c6a66;   /* لون النص الثانوي */
+  --teal: #1c6b62;    /* اللون المميز (أخضر مزرق) */
+  --teal-dark: #123f3a; /* نفس اللون أغمق، للقسم الغامق */
+  --line: #e2dbcb;    /* لون الخطوط الفاصلة */
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* عرض المحتوى: ١٠٨٠ بكسل في النص، ومتنفس على الموبايل */
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- الهيدر والاسم ---------- */
+.hero { padding-top: 72px; padding-bottom: 8px; }
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 66px);
+  line-height: 1.25;
+}
+
+.tagline {
+  margin: 18px 0 0;
+  max-width: 640px;
+  font-size: 21px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* ---------- الأزرار ---------- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn-solid { background: var(--teal); color: #fff; }
+.btn-solid:hover { background: var(--teal-dark); }
+
+.btn-line { border-color: var(--line); color: var(--ink); background: transparent; }
+.btn-line:hover { border-color: var(--teal); color: var(--teal); }
+
+.btn-cream { background: var(--paper); color: var(--ink); }
+.btn-cream-line { border-color: rgba(247,244,236,.45); color: var(--paper); }
+
+/* الأرقام والإيميل تتقرأ من الشمال لليمين */
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- الفقرة التعريفية ---------- */
+/* ---------- سطر الميزات تحت الأزرار ---------- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 34px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.facts li { display: flex; align-items: center; gap: 8px; }
+
+.facts li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+.about { padding-top: 44px; }
+.about p {
+  margin: 0;
+  max-width: 780px;
+  font-size: 18px;
+  color: #2c3835;
+}
+
+/* ---------- عناوين الأقسام ---------- */
+section { margin-top: 84px; }
+
+.label {
+  margin: 0 0 6px;
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: rgba(28,107,98,.1);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.h2 {
+  margin: 10px 0 26px;
+  font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.4;
+}
+
+/* ---------- كروت الخدمات ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 26px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.card-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+  flex: 1;
+}
+
+.card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* كارت الخدمة المميز (الموقع): بياخد العرض كله */
+.card-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 36px;
+  align-items: start;
+}
+
+.card-wide .card-title { grid-column: 1; }
+.card-wide .card-text { grid-column: 1; max-width: 62ch; }
+
+.card-wide .card-foot {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  text-align: left;
+}
+
+.price {
+  font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  font-weight: 900;
+  font-size: 27px;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.meta { font-size: 14px; color: var(--muted); }
+
+/* ---------- النماذج ---------- */
+.grid-works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.work { margin: 0; }
+
+.work a { display: block; }
+
+.work img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: block;
+}
+
+/* النموذج العريض (مجموعة التصميم): بياخد العرض كله */
+.work-wide { grid-column: 1 / -1; }
+
+.grid-works .work-wide img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.work figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ---------- قسم التواصل ---------- */
+.contact {
+  background: var(--teal-dark);
+  color: var(--paper);
+  border-radius: 26px;
+  padding: 52px 44px;
+}
+
+.contact-title {
+  margin: 0 0 12px;
+  font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.4;
+}
+
+.contact-text {
+  margin: 0;
+  max-width: 560px;
+  color: rgba(247,244,236,.82);
+  font-size: 17px;
+}
+
+/* ---------- آخر الصفحة ---------- */
+.foot {
+  margin-top: 56px;
+  padding-top: 22px;
+  padding-bottom: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.foot p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* ---------- الموبايل ---------- */
+@media (max-width: 860px) {
+  .grid, .grid-works { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 48px; }
+  .tagline { font-size: 18px; }
+  .contact { padding: 36px 24px; border-radius: 20px; }
+  section { margin-top: 60px; }
+  .work img { aspect-ratio: 16 / 10; }
+  .card-wide { grid-template-columns: minmax(0, 1fr); }
+  .card-wide .card-foot {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+}

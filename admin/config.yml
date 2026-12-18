@@ -1,0 +1,78 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ar
+site_url: https://hesham-osama.netlify.app
+display_url: https://hesham-osama.netlify.app
+logo_url: https://hesham-osama.netlify.app/assets/data-entry-tile.png
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "site"
+    label: "الموقع"
+    label_singular: "صفحة"
+    description: "كل الكلام اللي بيظهر على الصفحة. عدّل واضغط Publish، والتغيير بينزل على الموقع على طول."
+    files:
+      - name: "page"
+        label: "الصفحة الرئيسية"
+        file: "content/site.json"
+        fields:
+          - label: "عنوان الصفحة (اللي بيظهر في تاب المتصفح)"
+            name: "page_title"
+            widget: "string"
+          - label: "السطر الصغير فوق الاسم"
+            name: "eyebrow"
+            widget: "string"
+          - label: "الاسم"
+            name: "name"
+            widget: "string"
+          - label: "سطر التعريف"
+            name: "tagline"
+            widget: "text"
+          - label: "النقط تحت الأزرار"
+            name: "facts"
+            widget: "list"
+            field: { label: "نقطة", name: "fact", widget: "string" }
+          - label: "الفقرة التعريفية"
+            name: "intro"
+            widget: "text"
+          - label: "عنوان قسم الخدمات (السطر الصغير)"
+            name: "services_label"
+            widget: "string"
+          - label: "عنوان قسم الخدمات"
+            name: "services_title"
+            widget: "string"
+          - label: "الخدمات"
+            name: "services"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.price}}"
+            fields:
+              - { label: "اسم الخدمة", name: "title", widget: "string" }
+              - { label: "وصف الخدمة", name: "text", widget: "text" }
+              - { label: "السعر", name: "price", widget: "string" }
+              - { label: "التفاصيل (المدة + التعديل)", name: "meta", widget: "string" }
+              - { label: "بطاقة عريضة بعرض الصفحة", name: "wide", widget: "boolean", default: false, required: false }
+          - label: "عنوان قسم النماذج (السطر الصغير)"
+            name: "samples_label"
+            widget: "string"
+          - label: "عنوان قسم النماذج"
+            name: "samples_title"
+            widget: "string"
+          - label: "النماذج"
+            name: "samples"
+            widget: "list"
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "الصورة", name: "image", widget: "image" }
+              - { label: "وصف الصورة (للقراءة الصوتية)", name: "alt", widget: "string", required: false }
+              - { label: "التعليق تحت الصورة", name: "caption", widget: "text" }
+              - { label: "عريض بعرض الصفحة", name: "wide", widget: "boolean", default: false, required: false }
+          - { label: "عنوان قسم التواصل", name: "contact_title", widget: "string" }
+          - { label: "كلام قسم التواصل", name: "contact_text", widget: "text" }
+          - { label: "رقم واتساب (أرقام بس، بكود الدولة)", name: "whatsapp_number", widget: "string" }
+          - { label: "رقم واتساب اللي بيظهر", name: "whatsapp_display", widget: "string" }
+          - { label: "الإيميل", name: "email", widget: "string" }
+          - { label: "السطر الأخير", name: "footer", widget: "string" }
