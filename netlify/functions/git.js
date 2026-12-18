@@ -30,12 +30,14 @@ exports.handler = async function (event) {
   const user = await userRes.json().catch(function () { return null; });
   if (!user || !user.email) return reply(401, { error: "no identity user" });
 
-  const store = getStore("site");
-  let token = null;
-  try {
-    token = await store.get("github_token");
-  } catch (e) {
-    return reply(500, { error: "store unavailable" });
+  let token = process.env.GITHUB_TOKEN || null;
+  if (!token) {
+    try {
+      const store = getStore("site");
+      token = await store.get("github_token");
+    } catch (e) {
+      token = null;
+    }
   }
   if (!token) return reply(500, { error: "github token not configured" });
 

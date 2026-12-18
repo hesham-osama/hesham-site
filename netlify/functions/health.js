@@ -4,8 +4,11 @@ const { getStore } = require("@netlify/blobs");
 exports.handler = async function () {
   const out = { token: false, repoOk: false };
   try {
-    const store = getStore("site");
-    const token = await store.get("github_token");
+    let token = process.env.GITHUB_TOKEN || null;
+    if (!token) {
+      const store = getStore("site");
+      token = await store.get("github_token");
+    }
     out.token = !!token;
     if (token) {
       const r = await fetch("https://api.github.com/repos/hesham-osama/hesham-site", {
