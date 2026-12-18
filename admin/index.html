@@ -6,8 +6,21 @@
   <title>لوحة تحكم الموقع</title>
 </head>
 <body>
+  <div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:16px;color:#0f5c4e;background:#fff;z-index:99998">بيحمّل لوحة التحكم…</div>
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var el = document.getElementById('loading');
+        if (el) el.style.display = 'none';
+      }, 400);
+    });
+    setTimeout(function () {
+      var el = document.getElementById('loading');
+      if (el && document.getElementById('nc-root') && document.getElementById('nc-root').innerHTML) el.style.display = 'none';
+    }, 1500);
+  </script>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/decap-cms@3/dist/decap-cms.js"></script>
+  <script src="/admin/vendor/decap-cms.js"></script>
   <a href="/admin/code/" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#0f5c4e;color:#fff;padding:10px 16px;border-radius:10px;font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)">كود الصفحة (HTML)</a>
 </body>
 </html>
