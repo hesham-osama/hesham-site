@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=51be7b74-bdc5-4a63-a38a-22d19bd430a2
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دمج ملفين إكسل في ملف واحد: حسب نوع الدمج | هشام أسامة</title>
+  <meta name="description" content="إزاي تدمج ملفين إكسل: فوق بعض بـ Power Query، أو جنب بعض بـ VLOOKUP وXLOOKUP، والأخطاء اللي بتلخبط الدمج ومراجعته قبل التسليم." />
+  <link rel="canonical" href="https://hesham-osama.netlify.app/blog/damg-molafat-excel/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="دمج ملفين إكسل في ملف واحد: حسب نوع الدمج | هشام أسامة" />
+  <meta property="og:description" content="إزاي تدمج ملفين إكسل: فوق بعض بـ Power Query، أو جنب بعض بـ VLOOKUP وXLOOKUP، والأخطاء اللي بتلخبط الدمج ومراجعته قبل التسليم." />
+  <meta property="og:url" content="https://hesham-osama.netlify.app/blog/damg-molafat-excel/" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="هشام أسامة" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "دمج ملفين إكسل في ملف واحد: حسب نوع الدمج اللي محتاجه",
+    "description": "إزاي تدمج ملفين إكسل: فوق بعض بـ Power Query، أو جنب بعض بـ VLOOKUP وXLOOKUP، والأخطاء اللي بتلخبط الدمج ومراجعته قبل التسليم.",
+    "inLanguage": "ar",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "mainEntityOfPage": "https://hesham-osama.netlify.app/blog/damg-molafat-excel/",
+    "author": { "@type": "Person", "name": "هشام أسامة", "url": "https://hesham-osama.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "هشام أسامة", "url": "https://hesham-osama.netlify.app/" }
+  }
+  </script>
+</head>
+<body>
+
+  <div class="wrap post-top">
+    <a class="crumb" href="/">هشام أسامة</a>
+    <span class="crumb-sep">/</span>
+    <a class="crumb" href="/blog/">المدونة</a>
+  </div>
+
+  <article class="wrap post">
+    <p class="label">إكسل وبيانات</p>
+    <h1 class="post-h1">دمج ملفين إكسل في ملف واحد: حسب نوع الدمج اللي محتاجه</h1>
+
+    <p class="post-lead">
+      «ادمج الملفين» مش طلب واحد. ساعات المطلوب تحط صفوف الملف التاني تحت الأول،
+      وساعات تحط أعمدة جنب بعض، وساعات تربطهم بمفتاح زي رقم العميل. كل حالة ليها طريقة،
+      ولو استخدمت الطريقة الغلط هتطلع ملف باين إنه مدمج وفيه غلطات مش باينة.
+    </p>
+
+    <h2>حدد نوع الدمج قبل أي خطوة</h2>
+    <ul>
+      <li><strong>فوق بعض:</strong> نفس الأعمدة، وصفوف أكتر. زي مبيعات يناير وفبراير في ملفين.</li>
+      <li><strong>جنب بعض:</strong> نفس الصفوف، وأعمدة زيادة. زي ملف أسماء وملف تليفونات لنفس الناس.</li>
+      <li><strong>مطابقة بمفتاح:</strong> الملفين فيهم رقم أو كود مشترك، وعايز تجيب معلومة من التاني.</li>
+    </ul>
+
+    <h2>فوق بعض: Power Query من فولدر</h2>
+    <p>
+      لو عندك ملفين أو عشرين ملف بنفس شكل الأعمدة، الطريقة دي هي الصح. بتشتغل مرة واحدة،
+      ولو نزل ملف جديد بعدها بتحدّث النتيجة بضغطة.
+    </p>
+    <ol>
+      <li>حط كل الملفات في فولدر واحد، ومفيش أي ملف تاني في الفولدر.</li>
+      <li>من تبويب <span class="ltr">Data</span> اختار <span class="ltr">Get Data → From File → From Folder</span>.</li>
+      <li>اختار الفولدر، وحدد الملفات، واضغط <span class="ltr">Combine</span>.</li>
+      <li>اتأكد إن الأعمدة اتطابقت صح، وشيل أي عمود زيادة زي اسم الملف لو مش محتاجه.</li>
+      <li>اضغط <span class="ltr">Close &amp; Load</span>، والجدول بيطلع في شيت جديد.</li>
+    </ol>
+    <p>
+      لو الأعمدة مش بنفس الأسماء بالحرف، Power Query هيعمل أعمدة منفصلة لكل اسم.
+      وحّد أسماء الأعمدة في الملفات قبل ما تبدأ، وده أهم من أي خطوة تانية.
+    </p>
+
+    <h2>جنب بعض أو بمفتاح: VLOOKUP و XLOOKUP</h2>
+    <p>
+      الفكرة واحدة: خد مفتاح من الملف الأول، ودوّر عليه في التاني، ورجّع العمود اللي عايزه.
+    </p>
+    <pre class="rtl"><code>=VLOOKUP(A2; [الملف التاني.xlsx]Sheet1!$A$2:$D$500; 3; FALSE)</code></pre>
+    <p>
+      المعامل الأخير <span class="ltr">FALSE</span> معناه «مطابقة بالظبط»، ولو خليته <span class="ltr">TRUE</span>
+      هيرجّع أقرب قيمة وهتطلع أرقام غلط من غير ما تلاحظ. ولو نسختك حديثة، <span class="ltr">XLOOKUP</span>
+      أبسط وأأمن لأنها بتدور في أي اتجاه وبترجّع خطأ واضح لو ملقاش القيمة:
+    </p>
+    <pre class="rtl"><code>=XLOOKUP(A2; [الملف التاني.xlsx]Sheet1!$A:$A; [الملف التاني.xlsx]Sheet1!$C:$C; "مش موجود")</code></pre>
+
+    <h2>حاجات بتلخبط الدمج</h2>
+    <ul>
+      <li><strong>صف العناوين:</strong> لو الملف التاني فيه عنوان في صف مختلف، المطابقة بتبوظ من أول صف.</li>
+      <li><strong>أرقام كنص:</strong> الكود ١٢٣ في ملف و123 في التاني مش نفس الحاجة. حوّل العمودين لنفس النوع.</li>
+      <li><strong>مسافات زيادة:</strong> بعد أي نسخ ولزق من موقع، نضّف العمود بـ <span class="ltr">TRIM</span>.</li>
+      <li><strong>خلط الملفات:</strong> اشتغل على نسخ من الملفين، مش على الأصل، عشان لو حصل غلط ترجع بسهولة.</li>
+      <li><strong>أسماء ملفات فيها مسافات:</strong> بتخلي المعادلات صعبة القراءة وأسهل في الكسر. سمّي الملفات بأسماء قصيرة.</li>
+    </ul>
+
+    <h2>مراجعة بعد الدمج</h2>
+    <ol>
+      <li>قارن عدد الصفوف: عدد صفوف الملف الأول + عدد صفوف التاني لازم يساوي عدد صفوف الناتج، لو الدمج فوق بعض.</li>
+      <li>لو الدمج بمفتاح، اعمل عمود يقولك كام صف رجع «مش موجود». النسبة دي بتوريك لو فيه مشكلة في المفتاح.</li>
+      <li>اتأكد إن مفيش صفوف اتكررت بسبب وجود نفس المفتاح مرتين في الملف التاني.</li>
+      <li>راجع التنسيقات: التواريخ والأرقام بقت بنفس الشكل؟ ولا في عمود بقى نص؟</li>
+    </ol>
+
+    <h2>الدمج بين أكتر من ملفين بمفتاح</h2>
+    <p>
+      لو عندك تلات ملفات: عملاء، طلبات، وفواتير، وكلهم فيهم رقم عميل، الدمج بمفتاح واحد
+      مش هيكفي. الترتيب اللي بيشتغل: ادمج الطلبات مع العملاء على رقم العميل، وبعدها ادمج الناتج
+      مع الفواتير. كل خطوة لوحدها، واختبر عدد الصفوف بعد كل خطوة.
+    </p>
+
+    <h2>لو الملفات كبيرة</h2>
+    <p>
+      المعادلات زي <span class="ltr">VLOOKUP</span> على عشرات الآلاف من الصفوف بتخلي الملف تقيل
+      وبطيء في الفتح. في الحالة دي Power Query أسرع، لأنها بتعمل الشغل مرة واحدة وبتخزن النتيجة
+      كجدول، مش معادلة في كل خلية.
+    </p>
+
+    <h2>ثبّت الدمج عشان يتكرر شهريًا</h2>
+    <p>
+      لو بتعمل نفس الدمج كل شهر، اعمله مرة بـ Power Query واحفظ الملف كقالب. الشهر الجاي
+      بتحط الملفات الجديدة في الفولدر وتضغط تحديث، والنتيجة بتطلع بنفس الشكل. ده الفرق بين
+      ساعة شغل كل شهر وثلاث دقايق.
+    </p>
+
+    <h2>قبل الدمج: نضّف العناوين</h2>
+    <p>
+      أسماء الأعمدة هي أهم سطر في الملفين. لو واحد مكتوب «رقم العميل» والتاني «كود العميل»،
+      الدمج هيفشل أو هيعمل عمودين فاضيين. خد خمس دقايق، وحّد الأسماء، وشيل المسافات الزيادة،
+      وشيل أي صفوف فاضية في أول الملف. الشغل ده بيمنع أغلب مشاكل الدمج قبل ما تبدأ.
+    </p>
+
+    <h2>سؤال واحد قبل ما تبدأ</h2>
+    <p>
+      اسأل نفسك: لو الملف التاني اتغير الشهر الجاي، عايز النتيجة تتحدث لوحدها ولا هتعيد الدمج
+      بإيدك؟ الإجابة بتحدد الطريقة. التحديث التلقائي شغل زيادة في الأول، بس بيلغي شغل متكرر
+      كل شهر.
+    </p>
+
+    <div class="post-cta">
+      <p>
+        لو الدمج محتاج شغل أكبر من ملفين، أو البيانات جاية من صور وPDF وملفات متفرقة،
+        خدمة إدخال وتنظيف البيانات بتسلّمك ملف إكسل واحد مرتب وقابل للتعديل: ٢٥٠ جنيه لحد ١٠٠ صف، تسليم يوم.
+        <a href="/#services">شوف الخدمة</a>.
+      </p>
+    </div>
+
+    <div class="post-nav">
+      <p class="label">كمان</p>
+      <ul>
+        <li><a href="/blog/hazf-takrar-excel/">حذف الصفوف المكررة في إكسل: تلات طرق وإمتى تستخدم كل واحدة</a></li>
+        <li><a href="/blog/image-pdf-to-excel/">تحويل جدول من صورة أو PDF لإكسل من غير ما الصفوف تتلخبط</a></li>
+        <li><a href="/blog/nas-men-fideo-youtube/">إزاي تطلع نص من فيديو يوتيوب: خطوات، وحدود، ومراجعة</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="wrap foot">
+    <p>هشام أسامة · شغل عن بُعد. <a href="/">الصفحة الرئيسية</a> · <a href="/blog/">كل المقالات</a></p>
+  </footer>
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="51be7b74-bdc5-4a63-a38a-22d19bd430a2" data-app-host="app.netlify.com" data-account-tier="free"></script>

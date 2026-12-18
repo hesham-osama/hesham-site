@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=51be7b74-bdc5-4a63-a38a-22d19bd430a2
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حذف الصفوف المكررة في إكسل: تلات طرق وإمتى تستخدم كل واحدة | هشام أسامة</title>
+  <meta name="description" content="إزاي تشيل الصفوف المكررة في إكسل: زرار Remove Duplicates، تلوين التكرار قبل الحذف، والمعادلات، والفرق بين التكرار الحقيقي والظاهري." />
+  <link rel="canonical" href="https://hesham-osama.netlify.app/blog/hazf-takrar-excel/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="حذف الصفوف المكررة في إكسل: تلات طرق وإمتى تستخدم كل واحدة | هشام أسامة" />
+  <meta property="og:description" content="إزاي تشيل الصفوف المكررة في إكسل: زرار Remove Duplicates، تلوين التكرار قبل الحذف، والمعادلات، والفرق بين التكرار الحقيقي والظاهري." />
+  <meta property="og:url" content="https://hesham-osama.netlify.app/blog/hazf-takrar-excel/" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="هشام أسامة" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "حذف الصفوف المكررة في إكسل: تلات طرق وإمتى تستخدم كل واحدة",
+    "description": "إزاي تشيل الصفوف المكررة في إكسل: زرار Remove Duplicates، تلوين التكرار قبل الحذف، والمعادلات، والفرق بين التكرار الحقيقي والظاهري.",
+    "inLanguage": "ar",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "mainEntityOfPage": "https://hesham-osama.netlify.app/blog/hazf-takrar-excel/",
+    "author": { "@type": "Person", "name": "هشام أسامة", "url": "https://hesham-osama.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "هشام أسامة", "url": "https://hesham-osama.netlify.app/" }
+  }
+  </script>
+</head>
+<body>
+
+  <div class="wrap post-top">
+    <a class="crumb" href="/">هشام أسامة</a>
+    <span class="crumb-sep">/</span>
+    <a class="crumb" href="/blog/">المدونة</a>
+  </div>
+
+  <article class="wrap post">
+    <p class="label">إكسل وبيانات</p>
+    <h1 class="post-h1">حذف الصفوف المكررة في إكسل: تلات طرق وإمتى تستخدم كل واحدة</h1>
+
+    <p class="post-lead">
+      ملف فيه صفوف مكررة بيخلي أي رقم تطلعه غلط: عدد العملاء بيزيد، والإجمالي بيتضاعف،
+      والتقرير بيطلع مضخّم. الحذف نفسه سهل، الصعب إنك تحذف الصح وتسيب اللي شبهه.
+      تحت هتلاقي تلات طرق، وكل واحدة بتنفع في حالة مختلفة.
+    </p>
+
+    <h2>قبل أي حاجة: عرّف إيه «مكرر» في ملفك</h2>
+    <p>
+      ده السؤال اللي بيحدد الطريقة. فيه فرق بين حاجتين:
+    </p>
+    <ul>
+      <li><strong>الصف كله مكرر:</strong> نفس الاسم ونفس التليفون ونفس التاريخ. ده تكرار حقيقي، وبيتشال عادي.</li>
+      <li><strong>مفتاح مكرر وبيانات مختلفة:</strong> نفس رقم العميل في صفين، بس في واحد طلب وفي التاني شكوى. ده مش تكرار، ده سجلين لنفس العميل، وحذف واحد بيضيّع معلومة.</li>
+    </ul>
+    <p>
+      قبل ما تحذف أي حاجة، خد نسخة من الملف. الحذف في إكسل سهل جدًا، والرجوع مش دايمًا ممكن.
+    </p>
+
+    <h2>الطريقة الأولى: زرار Remove Duplicates</h2>
+    <p>أسرع طريقة، ومناسبة لما يكون الصف كله مكرر فعلًا.</p>
+    <ol>
+      <li>حدد الجدول كله، ولو فيه صف عناوين خليه ضمن التحديد.</li>
+      <li>روح لتبويب <span class="ltr">Data</span>، وفي النسخة العربية «البيانات»، واضغط <span class="ltr">Remove Duplicates</span> («إزالة التكرارات»).</li>
+      <li>في النافذة اللي بتفتح، اتأكد إن «بياناتي فيها عناوين» متعلمة، واختار الأعمدة اللي تحدد التكرار.</li>
+      <li>اضغط موافق، وإكسل هيقولك كام صف اتشال وكام صف فضل.</li>
+    </ol>
+    <p>
+      أهم جزء في الخطوات دي هو التالت. لو سيبت كل الأعمدة متعلمة، إكسل بيعتبر الصف مكرر لما كل
+      خانة فيه تتطابق. لو شلت علامة عن عمود التاريخ، هيتعامل مع نفس الاسم في تاريخين على إنه تكرار،
+      وده مش اللي انت عايزه غالبًا.
+    </p>
+
+    <h2>الطريقة التانية: لوّن التكرار الأول، واحذف بعينك</h2>
+    <p>
+      الطريقة دي أبطأ، بس أأمن لما تكون مش متأكد. بتلون التكرار وبعدين تقرر:
+    </p>
+    <ol>
+      <li>حدد العمود أو الجدول.</li>
+      <li>من <span class="ltr">Home</span> («الصفحة الرئيسية») اختار <span class="ltr">Conditional Formatting</span> («تنسيق شرطي»).</li>
+      <li>اختار <span class="ltr">Highlight Cells Rules → Duplicate Values</span> («قواعد تمييز الخلايا ← قيم مكررة»).</li>
+      <li>الصفوف المكررة هتتلون، وانت بتمر عليها وتشوف: ده تكرار ولا سجل تاني لنفس الشخص؟</li>
+    </ol>
+    <p>
+      استخدم الطريقة دي مع ملفات العملاء، لأنها بتوريك الصفين جنب بعض قبل ما تقرر.
+    </p>
+
+    <h2>الطريقة التالتة: معادلة أو دالة</h2>
+    <p>
+      لو عايز تعرف التكرار وتسيبه في مكانه، أو تعمل عمود «متكرر / مش متكرر»:
+    </p>
+    <pre class="rtl"><code>=COUNTIF($A$2:$A$500; A2)&gt;1</code></pre>
+    <p>
+      النتيجة <span class="ltr">TRUE</span> معناها إن القيمة دي موجودة أكتر من مرة في العمود.
+      ولو نسختك حديثة وفيها دالة <span class="ltr">UNIQUE</span>، تقدر تطلع قائمة بالأسماء
+      من غير تكرار في عمود جديد من غير ما تلمس الأصل:
+    </p>
+    <pre class="rtl"><code>=UNIQUE(A2:A500)</code></pre>
+    <p>
+      الفايدة إن الأصل بيفضل زي ما هو، والقائمة النضيفة في عمود تاني. لو حصل غلط، بتمسح العمود وخلاص.
+    </p>
+
+    <h2>التكرار الظاهري: أشهر سبب لملف مش بيتنضف</h2>
+    <p>
+      صفين شبه بعض وإكسل مش شايفهم مكررين. الأسباب:
+    </p>
+    <ul>
+      <li><strong>مسافة زيادة:</strong> «أحمد » و«أحمد». الحل: دالة <span class="ltr">TRIM</span> في عمود مساعد.</li>
+      <li><strong>همزة أو تاء مربوطة:</strong> «إبراهيم» و«ابراهيم»، «فاطمه» و«فاطمة».</li>
+      <li><strong>أرقام مكتوبة كنص:</strong> خلية فيها ٠١٠ وخلية فيها 10، إكسل شايفهم مختلفين.</li>
+      <li><strong>حروف كبيرة وصغيرة:</strong> في الإيميلات والأكواد، <span class="ltr">Ahmed@</span> و<span class="ltr">ahmed@</span>.</li>
+    </ul>
+    <p>
+      العلاج: عمودين مساعدين، واحد بيعمل تنظيف للنص والتاني بيحوّل الأرقام لرقم، وبعدها تعمل
+      التكرار على الأعمدة المنضفة. الشغل ده بياخد عشر دقايق وبيوفر مراجعة ساعة.
+    </p>
+
+    <h2>قبل ما تسلّم الملف</h2>
+    <ul>
+      <li>اتأكد إن عدد الصفوف اللي اتشالت منطقي. لو اتشال نص الملف، غالبًا الأعمدة المختارة غلط.</li>
+      <li>راجع أول عشر صفوف وأول عشر صفوف من الآخر. الأخطاء بتتمركز في الأطراف.</li>
+      <li>سيب عمود أو ملف صغير فيه اللي اتشال. لو حد سأل، عندك إجابة.</li>
+      <li>سمّي الملف النهائي باسم واضح فيه التاريخ، ومتكتبش فوق الأصل.</li>
+    </ul>
+
+    <h2>لو بتشتغل على Google Sheets</h2>
+    <p>
+      نفس الفكرة بخطوات مختلفة: من قائمة <span class="ltr">Data</span> اختار
+      <span class="ltr">Data cleanup → Remove duplicates</span>، وحدد الأعمدة، وشوف كام صف
+      اتشال. الأسهل إنك تعمل نسخة من الشيت قبل التجربة، لأن التراجع في الشيتات بيبقى محتاج
+      خطوات زيادة.
+    </p>
+
+    <h2>تحذف ولا تعلّم؟</h2>
+    <p>
+      مش كل تكرار لازم يتشال. لو بتعد تقرير، الأفضل تضيف عمود «مكرر» وتسيب البيانات زي ما هي،
+      وتحسب الأرقام من غير التكرار في عمود تاني. الحذف بيبقى صح لما تكون متأكد إن التكرار
+      دخل الملف بالغلط، زي لصق نفس البيانات مرتين.
+    </p>
+    <p>
+      وفيه حالة بتلخبط كتير: تكرار في عمود واحد بس، وباقي الأعمدة مختلفة فعلًا. زي عميل عنده
+      تلات طلبات. هنا مفيش تكرار أصلاً، ده سجل مبيعات، والحذف بيدمّر التقرير.
+    </p>
+
+    <div class="post-cta">
+      <p>
+        لو الملف كبير ومليان تكرار وأخطاء ومش فاضي تتعامل معاه، خدمة إدخال وتنظيف بيانات إكسل
+        بتاخد الملف وترجّعه منضّف وقابل للتعديل: ٢٥٠ جنيه لحد ١٠٠ صف، تسليم يوم، وتعديل واحد مجاني.
+        <a href="/#services">شوف الخدمة</a>.
+      </p>
+    </div>
+
+    <div class="post-nav">
+      <p class="label">كمان</p>
+      <ul>
+        <li><a href="/blog/damg-molafat-excel/">دمج ملفين إكسل في ملف واحد: حسب نوع الدمج اللي محتاجه</a></li>
+        <li><a href="/blog/image-pdf-to-excel/">تحويل جدول من صورة أو PDF لإكسل من غير ما الصفوف تتلخبط</a></li>
+        <li><a href="/blog/tafrig-rasael-whatsapp/">تفريغ رسالة صوتية على واتساب: من الصوت لنص في دقايق</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="wrap foot">
+    <p>هشام أسامة · شغل عن بُعد. <a href="/">الصفحة الرئيسية</a> · <a href="/blog/">كل المقالات</a></p>
+  </footer>
+
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="51be7b74-bdc5-4a63-a38a-22d19bd430a2" data-app-host="app.netlify.com" data-account-tier="free"></script>
