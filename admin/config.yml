@@ -1,5 +1,6 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: hesham-osama/hesham-site
   branch: main
 
 locale: ar
