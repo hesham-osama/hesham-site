@@ -43,7 +43,15 @@ exports.handler = async function (event) {
 
   const idx = event.path.indexOf(PREFIX);
   if (idx === -1) return reply(400, { error: "bad path" });
-  const rest = event.path.slice(idx + PREFIX.length);
+  let rest = event.path.slice(idx + PREFIX.length);
+
+  // Decap's git-gateway backend checks auth with GET <gateway>/settings
+  if (rest === "settings" || rest === "settings/") {
+    return reply(200, { ok: true });
+  }
+
+  // Decap calls <gateway>/<provider>/repos/... — drop the provider segment
+  if (rest.indexOf("github/") === 0) rest = rest.slice("github/".length);
   if (!rest) return reply(400, { error: "empty path" });
 
   const qs = event.rawQuery ? "?" + event.rawQuery : "";
