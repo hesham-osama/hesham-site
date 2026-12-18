@@ -1,2 +1,11 @@
 [build]
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/git/*"
+  to = "/.netlify/functions/git/:splat"
+  status = 200
+  force = true
